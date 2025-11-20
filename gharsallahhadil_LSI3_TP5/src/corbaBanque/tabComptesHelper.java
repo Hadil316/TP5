@@ -1,0 +1,63 @@
+package corbaBanque;
+
+import org.omg.CORBA.portable.OutputStream;
+
+abstract public class tabComptesHelper
+{
+  private static String  _id = "IDL:corbaBanque/tabComptes:1.0";
+
+  public static void insert (org.omg.CORBA.Any a, corbaBanque.Compte[] that)
+  {
+    org.omg.CORBA.portable.OutputStream out = a.create_output_stream ();
+    a.type (type ());
+    write1 (out, that);
+    a.read_value (out.create_input_stream (), type ());
+  }
+
+  public static corbaBanque.Compte[] extract (org.omg.CORBA.Any a)
+  {
+    return read (a.create_input_stream ());
+  }
+
+  private static org.omg.CORBA.TypeCode __typeCode = null;
+  synchronized public static org.omg.CORBA.TypeCode type ()
+  {
+    if (__typeCode == null)
+    {
+      __typeCode = corbaBanque.CompteHelper.type ();
+      __typeCode = org.omg.CORBA.ORB.init ().create_sequence_tc (0, __typeCode);
+      __typeCode = org.omg.CORBA.ORB.init ().create_alias_tc (corbaBanque.tabComptesHelper.id (), "tabComptes", __typeCode);
+    }
+    return __typeCode;
+  }
+
+  public static String id ()
+  {
+    return _id;
+  }
+
+  public static corbaBanque.Compte[] read (org.omg.CORBA.portable.InputStream istream)
+  {
+    corbaBanque.Compte value[] = null;
+    int _len0 = istream.read_long ();
+    value = new corbaBanque.Compte[_len0];
+    for (int _o1 = 0;_o1 < value.length; ++_o1)
+      value[_o1] = corbaBanque.CompteHelper.read (istream);
+    return value;
+  }
+
+  public static void write1 (org.omg.CORBA.portable.OutputStream ostream, Compte[] value2)
+  {
+    ostream.write_long (value2.length);
+    for (int _i0 = 0;_i0 < value2.length; ++_i0)
+      corbaBanque.CompteHelper.write (ostream, value2[_i0]);
+  }
+
+public Compte[] value;
+
+protected static void write(OutputStream out, Compte[] value2) {
+	// TODO Auto-generated method stub
+	
+}
+
+}
